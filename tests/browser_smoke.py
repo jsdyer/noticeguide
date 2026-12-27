@@ -28,7 +28,16 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                initial=[]
+                page.on("request", lambda request: initial.append(request.url))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                assert all(request.startswith(f"http://127.0.0.1:{server.server_port}/example-tool/") for request in initial)
+                # These destinations are ordinary links. No site-wide scripts run on this page.
+                nav = page.locator('nav.explore')
+                assert nav.is_visible()
+                assert nav.locator('a[rel="noreferrer"]').evaluate_all(
+                    "links => links.map(a => a.getAttribute('href'))") == ['/#hero-search', '/facts/', '/browserreceipt/']
+                assert page.locator('script[src^="/assets/"]').count() == 0
                 page.locator("#sample").click()
                 assert "Example Rights Company" in page.locator("#fields").inner_text()
                 assert "Possible payment demand" in page.locator("#flags").inner_text()

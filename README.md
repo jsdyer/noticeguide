@@ -33,3 +33,7 @@ python3 scripts/build.py
 ```
 
 GitHub Actions checks the app in Chromium and publishes `dist/` to GitHub Pages from `main`. PRs only validate. Never commit `dist/`. The hub catalogue record is `tool.json`. No scheduled collector, watchdog freshness target or VPS service is needed.
+
+## Site navigation
+
+The Explore CoolCode bar uses ordinary links to search, the facts library and a related tool. Keep this page independent of site-wide scripts and counters. Nothing from the tool goes into these links. Check the three destinations in `tests/browser_smoke.py` when editing them.
