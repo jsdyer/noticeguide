@@ -3,8 +3,14 @@
 [Open Notice Guide](https://coolcode.ca/noticeguide/) — a private, browser-only Canadian ISP copyright-notice reader.
 
 <!-- coolcode:guide -->
-Paste a forwarded notice or open a plain-text `.txt`/`.eml` file to extract labelled claimant, work, allegation, event date and network fields. Payment, settlement, personal-information and court-document phrases are highlighted for human review. Try the fictional example before using your own notice. A missing extraction is not proof a legally required field is absent, and a flag is not a legal determination. Notice text never leaves the tab; the app uses no analytics or browser storage. A downloaded review contains the extracted private information. Clear or reload to remove the working text.
+Try the fictional notice to see how a genuine provider email could carry a settlement link. Read the two parts separately and check the steps for verifying a message without following its links. Paste text or open a plain-text `.txt` or `.eml` file to review the claimant, work, date and network details in your tab. Treat each match as a prompt to check the original. Missing fields may have escaped detection. No analytics or browser storage. Keep any downloaded review private and use Clear when finished.
 <!-- /coolcode:guide -->
+
+## Forwarded settlement links
+
+[Open the guidance without pasting a notice](https://coolcode.ca/noticeguide/#settlement-link). The fictional example pairs a provider warning with a separate demand and an opaque link labelled for settlement. The reader can flag that label even if the URL contains no payment words. It never inspects the destination. An ordinary link alone is insufficient to decide what a page contains. Text pasted from formatted email can omit a target entirely.
+
+Public guidance checked December 30, 2026. [TekSavvy’s cover message](https://www.teksavvy.com/policies/copyright-information/notice-and-notice-wrapper/) and its [public consultation submission](https://ised-isde.canada.ca/site/strategic-policy-sector/en/marketplace-framework-policy/copyright-policy/submissions-consultation-modern-copyright-framework-online-intermediaries/teksavvy) explain the distinction between forwarding and verification. ISED explains why noncompliant notices do not create duties under section 41.26. The [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/spotting-malicious-email-messages-itsap00100) covers independent verification. The [Canadian Anti-Fraud Centre](https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm) takes suspected fraud reports. This is separate from any copyright dispute.
 
 ## Legal references
 

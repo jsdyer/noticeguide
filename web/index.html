@@ -3,5 +3,62 @@
       <a href="/#hero-search" title="Find another CoolCode tool or page" rel="noreferrer">Search all tools</a>
       <a href="/facts/" rel="noreferrer">Facts &amp; quizzes</a>
       <a class="question" href="/browserreceipt/" rel="noreferrer">What can a website see about your browser? <span aria-hidden="true">→</span></a>
-    </nav><section class="hero"><p class="eyebrow">PRIVATE BY DESIGN · CANADA</p><h1>{{TITLE}}</h1><p class="intro">A notice is an allegation. Start by understanding what it says.</p><p>Extract key details and spot language that deserves a closer look. Your text stays in this tab.</p><div class="privacy">No upload. No analytics. No saved notice.</div>
-<p class="small" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></section><section class="panel"><h2>Read your notice</h2><label for="input">Paste the notice as plain text</label><textarea id="input" rows="12" maxlength="250000" spellcheck="false" autocomplete="off" placeholder="Paste the forwarded notice here…"></textarea><div class="actions"><button id="analyse">Review locally</button><button id="sample" class="secondary">Try a fictional example</button><button id="clear" class="secondary">Clear</button></div><label class="file" for="file">Or choose a plain-text .txt or .eml file <input id="file" type="file" accept=".txt,.eml,text/plain,message/rfc822"></label><p id="status" role="status" aria-live="polite">Nothing has been submitted.</p><p class="small">Plain-text extraction supports labelled fields and some XML-style notices. PDFs, screenshots and encoded email attachments are not decoded. Missing means “not automatically found,” not legally absent.</p></section><section id="results" hidden><h2>Details to check against the original</h2><div id="fields" class="grid"></div><h2>Language to review</h2><div id="flags"></div><details><summary>Network identifiers, dates and links</summary><div id="identifiers" class="grid"></div></details><button id="export" disabled class="secondary">Download this local review</button><p class="small">The downloaded report contains extracted information from your notice. Keep it private.</p></section><section class="explain"><h2>What the Canadian rules say</h2><div class="grid"><article><h3>A notice is not a court ruling</h3><p>ISED explains that receiving a forwarded allegation does not itself establish infringement or mean you will be sued. A lawsuit is a separate process.</p></article><article><h3>Review demands carefully</h3><p>Section 41.25(3) prohibits settlement offers and requests for payment or personal information in a notice under this regime, including links to such demands. A phrase match alone cannot determine whether a notice complies.</p></article><article><h3>Different documents need different action</h3><p>ISED says the Notice and Notice regime does not require a subscriber to reply. That does not determine your response to court papers or other legal correspondence. For an actual claim or deadline, seek legal advice.</p></article><article><h3>Your ISP forwards the allegation</h3><p>Section 41.26 requires providers to forward compliant notices and retain identifying records. Subscriber information can be disclosed through a court process; this tool does not investigate who used a connection.</p></article></div><h3>Dated official references</h3><p>Reviewed <time id="reviewed"></time>. General information, not legal advice.</p><ul id="references"></ul></section><aside><h2>Privacy you can inspect</h2><p>Parsing and file reading happen entirely in your browser. This page makes no background requests or analytics calls. No notice is stored in cookies or local storage. Reload or Clear removes the working text. Opening an official reference or another site is your choice.</p></aside><noscript>This tool requires JavaScript for local analysis. The official references remain available in the source repository.</noscript></main><footer><a href="https://coolcode.ca/">More CoolCode tools</a> {{ISSUE_LINK}}</footer></body></html>
+    </nav>
+<section class="hero">
+  <h1>{{TITLE}}</h1>
+  <p>Check a Canadian copyright notice in this tab. No upload. No analytics. No saved notice.</p>
+  <a class="guide-link" href="#settlement-link">My provider forwarded a settlement link. What now?</a>
+</section>
+<section class="panel">
+  <label for="input">Paste the notice as plain text</label>
+  <textarea id="input" rows="5" maxlength="250000" spellcheck="false" autocomplete="off" placeholder="Include the cover message and the forwarded text…"></textarea>
+  <div class="actions"><button id="analyse">Review locally</button><button id="sample" class="secondary">Try a fictional example</button><button id="clear" class="secondary">Clear</button></div>
+  <p id="status" role="status" aria-live="polite" tabindex="-1">No message loaded. You can read the guide without entering anything.</p>
+  <div id="link-warning" hidden>
+    <strong>Leave links in the message unopened.</strong>
+    <span>Check the provider’s introduction separately from the forwarded text. This tool only reads the words you supplied.</span>
+    <a href="#settlement-link">How to verify the email and report suspected fraud</a>
+  </div>
+  <label class="file" for="file">Or choose a plain-text .txt or .eml file <input id="file" type="file" accept=".txt,.eml,text/plain,message/rfc822"></label>
+  <p class="small">The reader checks labels and some XML text. It skips PDFs, screenshots and encoded attachments. Links can lose their target when pasted. Leave those targets hidden.</p>
+  <p class="small" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+</section>
+<section id="results" hidden>
+  <h2>Language to review</h2><div id="flags"></div>
+  <h2>Details to check against the original</h2><div id="fields" class="grid"></div>
+  <details><summary>Network identifiers, dates and links</summary><div id="identifiers" class="grid"></div></details>
+  <button id="export" disabled class="secondary">Download this local review</button>
+  <p class="small">The downloaded report contains extracted information from your notice. Keep it private.</p>
+</section>
+<section class="panel advice" id="settlement-link" tabindex="-1">
+  <p class="eyebrow">CANADA · NOTICE AND NOTICE</p>
+  <h2>Can a genuine ISP email contain a settlement link?</h2>
+  <p><strong>Yes. A real provider can pass along an unverified demand.</strong> Leave the link unopened. Look at who wrote each part of the email.</p>
+  <div class="grid">
+    <article><h3>The provider’s cover message</h3>
+      <p>Your internet provider may have passed along someone else’s words. <a href="https://www.teksavvy.com/policies/copyright-information/notice-and-notice-wrapper/" rel="noreferrer">TekSavvy’s example</a> shows where the forwarded notice begins. In a <a href="https://ised-isde.canada.ca/site/strategic-policy-sector/en/marketplace-framework-policy/copyright-policy/submissions-consultation-modern-copyright-framework-online-intermediaries/teksavvy" rel="noreferrer">public submission</a>, it described why it could not screen every notice.</p>
+    </article>
+    <article><h3>The claimant’s notice</h3>
+      <p>A link to an offer to settle the allegation or a request for money or personal information makes a notice noncompliant. <a href="https://ised-isde.canada.ca/site/office-consumer-affairs/en/connected-consumer/notices-canadian-internet-subscribers" rel="noreferrer">ISED explains</a> that the regime then imposes no duty to forward it or retain matching records. A link alone cannot establish what its destination contains.</p>
+    </article>
+  </div>
+  <h3>What you can do without opening the link</h3>
+  <ul>
+    <li><strong>Verify the email.</strong> Use the contact details on your bill or go directly to your provider’s website. Ask whether it sent the cover message. The notice regime does not require you to respond or contact the claimant.</li>
+    <li><strong>Suspect fraud?</strong> You can <a href="https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm" rel="noreferrer">report it to the Canadian Anti-Fraud Centre</a>. A prohibited demand alone does not establish fraud. Reporting suspected fraud does not cancel a notice.</li>
+    <li><strong>Received court papers or a legal deadline?</strong> Seek legal advice promptly. A lawsuit is a separate process.</li>
+  </ul>
+  <p class="small">General information only. <a href="#input">Back to the private reader</a></p>
+</section>
+<section class="explain">
+  <h2>What the Canadian rules say</h2>
+  <div class="grid">
+    <article><h3>What a notice can establish</h3><p>A forwarded allegation does not establish infringement or identify the person who used a connection. Section 41.25 covers required details and prohibited demands, including indirect references. A phrase match cannot determine compliance.</p></article>
+    <article><h3>Which records an ISP must retain</h3><p>For a compliant notice, section 41.26 generally requires the provider to forward it and keep identifying records for six months from receipt. That period becomes one year from receipt if the claimant starts proceedings and tells the provider within the first six months. A court can order disclosure.</p></article>
+  </div>
+  <h3>Official references</h3>
+  <p>Legal references reviewed <time id="reviewed"></time>. General information only. This tool cannot authenticate documents or provide legal advice.</p>
+  <ul id="references"></ul>
+  <p class="small">Forwarded-link guidance checked <time datetime="2026-12-30">December 30, 2026</time>. See also the <a rel="noreferrer" href="https://www.cyber.gc.ca/en/guidance/spotting-malicious-email-messages-itsap00100">Canadian Centre for Cyber Security’s email safety guidance</a>.</p>
+</section>
+<aside><h2>Privacy you can inspect</h2><p>Parsing and file reading happen entirely in your browser. This page makes no background requests or analytics calls. No notice is stored in cookies or local storage. Reload or Clear removes the working text. Opening an official reference or another site is your choice.</p></aside><noscript>This tool requires JavaScript for local analysis. You can read the <a href="#settlement-link">forwarded-link guidance</a> without JavaScript.</noscript></main><footer><a href="https://coolcode.ca/">More CoolCode tools</a> {{ISSUE_LINK}}</footer></body></html>

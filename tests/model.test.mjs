@@ -9,3 +9,24 @@ test('rejects oversized input and invalid IP addresses',()=>{assert.throws(()=>d
 test('URLs are identified as text and settlement links are flagged',()=>{const r=decodeNotice('https://example.invalid/payment?id=1');assert.equal(r.urls.length,1);assert(r.flags.some(f=>f.kind.includes('hyperlink')));});
 
 test('flag evidence preserves whole URLs and decimal amounts',()=>{const r=decodeNotice('Settlement link: https://example.invalid/pay?case=123. Pay $250.50 to settle this claim. You do not need to provide your name.');const offer=r.flags.find(f=>f.kind==='Possible settlement offer'&&f.evidence.startsWith('Settlement link'));assert.equal(offer.evidence,'Settlement link: https://example.invalid/pay?case=123.');const demand=r.flags.find(f=>f.kind==='Possible payment demand');assert.equal(demand.evidence,'Pay $250.50 to settle this claim.');assert(!r.flags.some(f=>f.kind==='Possible request for personal information'));});
+
+test('forwarded demand stays visible after the ISP warns against payment',()=>{
+ const r=decodeNotice(EXAMPLE);
+ const link=r.flags.find(f=>f.kind.includes('hyperlink'));
+ assert.equal(link.evidence,'https://example.invalid/case/DEMO');
+ assert.equal(r.flags.filter(f=>f.kind==='Possible payment demand').length,1);
+ assert.ok(r.flags.every(f=>!f.evidence.includes('Do not pay')));
+ assert.ok(reportText(r).includes(link.evidence));
+});
+test('an opaque URL needs a relevant label before the reader can flag it',()=>{
+ const url='https://example.invalid/abc123';
+ for(const caption of ['Payment portal','Settlement URL','Payment link']){
+   const r=decodeNotice(caption+': '+url+'.');
+   assert.deepEqual(r.flags.filter(f=>f.kind.includes('hyperlink')).map(f=>f.evidence),[url]);
+ }
+ for(const caption of ['More details','Do not use the payment link','Notices must not contain a settlement link']){
+   const r=decodeNotice(caption+': '+url);
+   assert.equal(r.flags.length,0);
+   assert.deepEqual(r.urls,[url]);
+ }
+});
