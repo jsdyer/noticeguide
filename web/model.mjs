@@ -4,7 +4,7 @@ export const REFERENCES = [
  {title:'Copyright Act, section 41.26: forwarding and retention',url:'https://laws-lois.justice.gc.ca/eng/acts/C-42/section-41.26.html'},
  {title:'ISED: Notices to Canadian Internet subscribers',url:'https://www.ised-isde.canada.ca/site/office-consumer-affairs/en/connected-consumer/notices-canadian-internet-subscribers'}
 ];
-export const REVIEWED = '2026-11-25';
+export const REVIEWED = '2026-12-31';
 export const EXAMPLE = `FICTIONAL EXAMPLE\nProvider cover message\nWe have forwarded a notice. Do not pay through links in this email.\n\nOriginal notice from claimant\nNotice ID: DEMO-1234\nClaimant: Example Rights Company\nClaimant address: 123 Example Street, Example City\nCopyright owner: Example Film Studio\nWork title: An Imaginary Film\nClaimant interest: Authorized agent of the copyright owner\nAlleged infringement: Sharing a file through BitTorrent\nIP address: 192.0.2.24\nPort: 51413\nInfringement date: 2026-10-22 18:41:02 UTC\nFile name: imaginary-film.mkv\nInfo hash: 0123456789abcdef0123456789abcdef01234567\nPay $250 to settle this claim.\nSettlement link: https://example.invalid/case/DEMO`;
 const FIELD_SPECS = [
  ['Claimant / agent',/^(?:claimant(?: name)?|reporting (?:party|agency)|agent|sender|company)\s*[:=]\s*(.+)$/i,'The party making the claim; check whether an agent names the rights holder.'],

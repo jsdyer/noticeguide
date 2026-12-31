@@ -100,6 +100,13 @@ def main():
                 plain = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 780})
                 plain.goto(page.url.split("#")[0]+"#settlement-link")
                 assert plain.locator("#settlement-link h2").bounding_box()["y"] < 200
+                static_guide = plain.locator("#settlement-link")
+                assert "review or correct a notice after forwarding it" in static_guide.inner_text()
+                assert "You can still ask your provider" in static_guide.inner_text()
+                for section in ("41.25", "41.26"):
+                    source = static_guide.get_by_role("link", name="Section " + section, exact=True)
+                    assert source.get_attribute("href") == f"https://laws-lois.justice.gc.ca/eng/acts/C-42/section-{section}.html"
+                    assert source.get_attribute("rel") == "noreferrer"
                 assert plain.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 browser.close()
             print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")

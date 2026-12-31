@@ -14,7 +14,7 @@ Public guidance checked December 30, 2026. [TekSavvy’s cover message](https://
 
 ## Legal references
 
-Reviewed **2026-11-25** against the Justice Canada consolidation current to 2026-10-29 (last amended 2024-11-07) and ISED consumer guidance:
+On **December 31, 2026**, we checked the two sections below and ISED’s guidance. Neither section sets out a process for an ISP to review or correct a notice after forwarding it. The guide suggests a question about the notice and retained records. Individual providers may handle that request differently.
 
 - [Copyright Act s. 41.25](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-41.25.html): required particulars and prohibited settlement/payment/personal-information requests, including references and hyperlinks.
 - [Copyright Act s. 41.26](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-41.26.html): forwarding and record retention.
